@@ -100,7 +100,7 @@ async function load() {
     const [head, ...rows] = parseCSV(await res.text());
     const h = head.map(x => norm(x.replace('\uFEFF', '')));
     const get = (r, name) => (r[h.indexOf(name)] || '').trim();
-    if (rows.some(r => norm(get(r, 'ten san pham')) === 'bao tri' && ['x', '1', 'bat'].includes(norm(get(r, 'gia ban'))))) {
+    if (rows.some(r => norm(get(r, 'ten san pham')) === 'bao tri' && ['x', '1', 'bat', 'true'].includes(norm(get(r, 'gia ban'))))) {
       document.body.innerHTML = '<p style="padding:40px;text-align:center">Website đang bảo trì. Zalo: 0913 553 362</p>';
       return;
     }
